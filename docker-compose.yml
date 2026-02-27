@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  emaildrafter:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-http://localhost:3000/api/auth/callback}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET}
+      - DATABASE_PATH=/app/data/drafter.db
+    volumes:
+      - emaildrafter-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  emaildrafter-data:
